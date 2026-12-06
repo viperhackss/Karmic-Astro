@@ -4,3 +4,7 @@ dist
 *.log
 .vite
 .netlify
+film/audio/
+film/out/
+film/assets/prep/
+film/cache/

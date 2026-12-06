@@ -1,101 +1,74 @@
 import './fonts.js';
-import './styles/base.css';
-import './styles/hero.css';
-import './styles/acts.css';
-import './styles/ui.css';
+import './styles/site.css';
 
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
-
-import { installDefs } from './art/defs.js';
-import { paintArt } from './art/registry.js';
-import { initStarfield } from './art/starfield.js';
-import { Sound } from './audio/tanpura.js';
-import { initHero } from './sections/hero.js';
-import { initRashi } from './sections/rashi.js';
-import { initGrahas } from './sections/grahas.js';
+import { paintIcons, zodiacRing } from './art/icons.js';
+import { livePositions } from './astro/live.js';
+import { panchang } from './astro/panchang.js';
+import { dailyHoroscope } from './astro/horoscope.js';
+import { RASHIS } from './astro/data.js';
+import { STORIES } from './data/stories.js';
+import { initHoroscope } from './sections/horoscope.js';
+import { initAstrologers, ASTROLOGERS } from './sections/astrologers.js';
 import { initKundli } from './sections/kundli.js';
-import { initAstrologers } from './sections/astrologers.js';
-import { initMilan } from './sections/milan.js';
-import { initPanchang } from './sections/panchang-ui.js';
-import { initSeva } from './sections/seva.js';
-import { initVani } from './sections/vani.js';
-import { initFinale } from './sections/finale.js';
-import { initPlayer } from './film/player.js';
-
-gsap.registerPlugin(ScrollTrigger);
+import { bust } from './puppet/costumes.js';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-installDefs();
-initStarfield({ reduced });
-paintArt();
+paintIcons();
+document.querySelector('[data-ring]').innerHTML = zodiacRing();
 
-// Smooth scrolling, synced to GSAP's ticker so pins and puppets share a clock.
-let lenis = null;
-if (!reduced) {
-  lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 0.9, anchors: { offset: 0 } });
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((t) => lenis.raf(t * 1000));
-  gsap.ticker.lagSmoothing(0);
-}
+// The sky right now: a slow, self-running ticker (content doubled for a seamless loop).
+const sky = document.querySelector('[data-sky]');
+const items = livePositions()
+  .map((g) => `<span class="sky-item"><i style="background:${g.color}"></i><b>${g.name}</b> in ${g.rashi.sa} ${Math.floor(g.degree)}°${g.retro ? ' <em>℞</em>' : ''}</span>`)
+  .join('');
+sky.innerHTML = items + items;
 
-const ctx = { gsap, ScrollTrigger, lenis, reduced, sound: new Sound() };
+initHoroscope({ reduced });
+initAstrologers();
+initKundli();
 
-const hero = initHero(ctx);
-initRashi(ctx);
-initGrahas(ctx);
-initKundli(ctx);
-initAstrologers(ctx);
-const milan = initMilan(ctx);
-initPanchang(ctx);
-initSeva(ctx);
-initVani(ctx);
-initFinale(ctx);
-initPlayer(ctx);
+// Panchang card.
+const p = panchang(new Date());
+const t = (d) => new Date(d.getTime() + 5.5 * 3600000).toISOString().slice(11, 16);
+document.querySelector('[data-panchang-list]').innerHTML = `
+  <div><dt>Tithi</dt><dd>${p.tithi.paksha} ${p.tithi.name}</dd></div>
+  <div><dt>Nakshatra</dt><dd>${p.nakshatra.name}</dd></div>
+  <div><dt>Sunrise · Sunset</dt><dd>${t(p.sunrise)} · ${t(p.sunset)}</dd></div>`;
 
-// One clock for every marionette.
-gsap.ticker.add((_, dtMs) => {
-  const dt = Math.min(0.05, dtMs / 1000);
-  hero.tick(dt);
-  milan.tick(dt);
-});
+// Stories.
+document.querySelector('[data-quotes]').innerHTML = STORIES.map(
+  (s) => `<figure class="card quote reveal"><blockquote>${s.text}</blockquote><figcaption><b>${s.name}</b> ${s.meta}</figcaption></figure>`,
+).join('');
 
-// Header: solid after the prologue, hidden while scrolling down.
+// App preview.
+const h = dailyHoroscope(RASHIS.indexOf(p.sunRashi));
+document.querySelector('[data-phone]').innerHTML = `
+  <p class="ps-date">${p.tithi.paksha} ${p.tithi.name}</p>
+  <p class="ps-hello">Namaste, Aarav</p>
+  <div class="ps-card"><small>${h.rashi.en} today</small><p>${h.summary}</p></div>
+  <p class="ps-title">Online now</p>
+  <div class="ps-row">${ASTROLOGERS.slice(0, 3).map((a) => `<span class="ps-av" style="--hue:${a.hue}">${bust(a.look)}</span>`).join('')}</div>
+  <div class="ps-card"><small>Panchang</small><p>${p.nakshatra.name} nakshatra · ${p.yoga} yoga</p></div>`;
+paintIcons();
+
+// Reveal on scroll (one-time fade-up, compositor-only).
+const io = new IntersectionObserver(
+  (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))),
+  { rootMargin: '0px 0px -8% 0px' },
+);
+document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+// Header turns solid after the hero.
 const header = document.querySelector('[data-header]');
-let lastY = 0;
-const onScroll = () => {
-  const y = lenis ? lenis.scroll : window.scrollY;
-  header.classList.toggle('scrolled', y > 40);
-  header.classList.toggle('hidden', y > window.innerHeight && y > lastY + 2);
-  if (y < lastY - 2) header.classList.remove('hidden');
-  lastY = y;
-};
-if (lenis) lenis.on('scroll', onScroll);
-else window.addEventListener('scroll', onScroll, { passive: true });
+const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 24);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
 
-// Mobile menu.
-const toggle = document.querySelector('[data-menu-toggle]');
-const nav = document.querySelector('.site-nav');
-toggle.addEventListener('click', () => {
-  const open = toggle.getAttribute('aria-expanded') !== 'true';
-  toggle.setAttribute('aria-expanded', String(open));
-  nav.classList.toggle('open', open);
-});
-nav.addEventListener('click', (e) => {
-  if (e.target.closest('a')) {
-    toggle.setAttribute('aria-expanded', 'false');
-    nav.classList.remove('open');
-  }
-});
-
-// Curtain up once fonts are ready.
-const start = () => {
-  ScrollTrigger.refresh();
-  if (reduced) hero.skipIntro();
-  else hero.start();
-};
-if (document.fonts?.ready) document.fonts.ready.then(start);
-else window.addEventListener('load', start);
-window.addEventListener('load', () => ScrollTrigger.refresh());
+// Hero film: plays muted only while on screen.
+const film = document.querySelector('[data-film]');
+const video = document.querySelector('[data-film-video]');
+if (video.querySelector('source') || video.getAttribute('src')) {
+  film.hidden = false;
+  new IntersectionObserver(([e]) => (e.isIntersecting && !reduced ? video.play().catch(() => {}) : video.pause()), { threshold: 0.25 }).observe(video);
+}

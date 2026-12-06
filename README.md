@@ -2,7 +2,7 @@
 
 **Who pulls the strings of your destiny?**
 
-KarmicAstro (placeholder name) is the landing page for a live astrology consultation app: chat, call or video with Vedic astrologers, plus free Kundli, Kundli Milan, daily Rashiphal and Panchang. The page plays like a short film, staged as a **papercut puppet show among the stars**.
+KarmicAstro (placeholder name) is the landing page for a live astrology consultation app: chat, call or video with Vedic astrologers, plus a free Kundli, daily rashiphal and Panchang. It is designed to be calm and fast. One dark night sky, one gold accent, and motion that plays on its own.
 
 ```bash
 npm install
@@ -11,32 +11,28 @@ npm test         # astrology engine tests (node:test)
 npm run build    # static site in dist/
 ```
 
-## The show
+Live: https://karmicastro.netlify.app
 
-The page is a theatre programme in ten acts. A **film bar** at the bottom lets visitors watch it like a video: ▶ auto-plays through every act, the scrubber seeks, chapter diamonds jump between acts, and the timecode maps scroll position to time. Press `K` to play or pause. Any manual scroll pauses playback. 🔊 turns on a synthesized **tanpura drone** with **ghungroo bells**.
+## The page
 
-| Act | Section | What happens |
-|---|---|---|
-| Prologue | Hero stage | Paper clouds sink away and a papercut **Jyotishi marionette** drops in on its strings. Your cursor (or finger) is the puppeteer's controller. Click the puppet to make it dance and speak. |
-| I · Rashiphal | Daily horoscope | Scrolling turns a stacked-paper **zodiac wheel**. The sign under the gold star gets a reading built from the Moon's real transit today. |
-| II · Navagraha | Nine planets | Papercut planet cards hang from a glowing rail and slide sideways as you scroll, swaying with scroll speed. Each shows where the graha is **right now** and whether it is vakri (retrograde). |
-| III · Kundli | Free birth chart | North Indian diamond chart with all nine grahas, Lagna, Rashi, Nakshatra and Tithi. |
-| IV · Jyotishi | Astrologers | Filterable astrologer cards hang on strings. Chat/Call open a demo consultation. |
-| V · Milan | Matchmaking | Ashtakoota Guna Milan (36 gunas). Bride and groom puppets walk closer as the score rises and dance if it's auspicious. |
-| VI · Panchang | Today | Tithi, Vaar, Nakshatra, Yoga, Karana, sunrise and sunset for 31 cities, tonight's real moon phase, and the next Ekadashi, Purnima and Amavasya. |
-| VII · Seva | Services | Papercut icon tiles for every product line. |
-| VIII · Vani | Testimonials | Told by papercut **shadow puppets** against a lamp-lit screen. |
-| Finale | App | App preview, store buttons, and paper clouds rise to close the show: *॥ शुभमस्तु ॥*. |
+| Section | What it does |
+|---|---|
+| Hero | Headline and calls to action over a slowly turning zodiac ring and drifting stars. A short silent brand film (see `film/`) plays muted beneath it once rendered. |
+| The sky right now | A self-scrolling ticker of where all nine grahas are at this moment, with retrograde marks. |
+| Why us | Four promises: real-sky charts, verified Jyotishis, clear pricing, privacy. |
+| Daily rashiphal | Twelve signs and one reading, based on the Moon's real transit. It moves through the signs by itself until the visitor picks theirs. |
+| Astrologers | Four featured profiles; Chat or Call opens a demo consultation. |
+| Free Kundli | North Indian birth chart with all nine grahas, drawn on the device. |
+| Also free | Today's Panchang (live), Kundli Milan and remedies. |
+| Stories, app | Three sample stories and the app preview. |
 
-## Art direction
+## Motion and performance
 
-**Papercut cosmos.** Every illustration is a flat sheet of coloured card: a crisp edge shadow for paper thickness and a soft drop shadow for depth. Night-paper layers (indigo to violet) are lit by gold, saffron and rose. It is all hand-written SVG in `src/art/cosmos.js`: planets, moon, sunburst, rolling cloud bands, paper stars and service icons.
+All motion is CSS transform and opacity, so it runs on the compositor: a star drift, a 5-minute zodiac rotation, the ticker, a one-time fade-up per block, the Kundli lines drawing on, and the horoscope crossfade. There is no scroll hijacking, no physics, no canvas and no sound. The page ships about 40 KB of JavaScript (17 KB gzipped). `prefers-reduced-motion` turns all of it off.
 
-- A fixed canvas **starfield** (`src/art/starfield.js`) runs behind the whole page. Three depth layers drift at different speeds as you scroll, stars twinkle, and shooting stars cross now and then.
-- The hero opens with paper clouds sinking away layer by layer. Paper stars dangle on threads, orbits turn, and layered hills shift with the pointer.
-- Type: Instrument Serif headlines, Manrope text, Tiro Devanagari Hindi for small Hindi accents.
+## The film
 
-**Puppetry.** The marionettes (`src/puppet/`) are papercut puppets joined by brass split-pins. They keep a quiet nod to South Indian string and leather puppetry: a tall kireetam crown, a sunburst halo and a jaw-band. They run on real physics: Verlet particles hang the head and hands from a kinematic controller on rope constraints. The body swings as a pendulum, the skirt lags on a spring and flares, the eyes follow you, and "dances" are string flicks. The testimonials are told by perforated papercut shadow puppets, after the Tholu Bommalata of Andhra Pradesh.
+`film/` is a cinematic-film project: `script.json` (the narration lines, each with one hero and its on-screen type), `beats.md` (the beat table) and `scene.py` (the camera and items). The film plays muted in the hero with burned-in captions.
 
 ## The astrology is real
 
@@ -50,31 +46,31 @@ Everything runs in the browser. Birth details never leave the page.
 
 ## Tech
 
-Vite (vanilla JS, no framework) · GSAP + ScrollTrigger for pins and scrubbing · Lenis smooth scroll · Canvas starfield · Web Audio for sound · self-hosted fonts (Instrument Serif, Manrope, Tiro Devanagari Hindi).
+Vite (vanilla JS, no framework) · CSS-only animation · self-hosted fonts (Instrument Serif, Manrope, Tiro Devanagari Hindi).
 
 ```
 src/
-  art/        papercut cosmos (planets, clouds, icons), zodiac glyphs, starfield, SVG defs
-  puppet/     marionette rig (Verlet) and costume parts
-  astro/      ephemeris, panchang, matching, horoscope, reference tables
-  sections/   one module per act
-  film/       the film-bar player
-  audio/      tanpura + ghungroo synth
-  styles/     base, hero, acts, ui
+  art/        line icons, zodiac ring and glyphs, palette
+  puppet/     illustrated avatar parts (costumes.js)
+  astro/      ephemeris, panchang, matching, horoscope, live positions
+  sections/   horoscope, astrologers, kundli
+  data/       sample stories
+  styles/     site.css
+film/         the hero film (cinematic-film project)
 tests/        engine tests
 ```
 
-Accessibility: semantic sections and headings, a skip link, keyboard puppetry (arrow keys and Enter on the stage), keyboard-reachable signs and chapter markers, `aria-live` updates, and `prefers-reduced-motion` support (no smooth scroll, calmer puppets, no decorative loops).
+Accessibility: semantic sections and headings, a skip link, keyboard-reachable sign buttons, `aria-live` readings, and `prefers-reduced-motion` support.
 
 ## Deploying
 
-The build is a static site with relative asset paths, so `dist/` can be hosted anywhere. `.github/workflows/deploy.yml` tests, builds and deploys to **GitHub Pages** on every push to `main` (enable Pages → "GitHub Actions" in the repo settings first).
+The build is a static site with relative asset paths, so `dist/` can be hosted anywhere. It is live on Netlify (`netlify.toml`: `npm run build`, publish `dist/`). `.github/workflows/deploy.yml` can also deploy to GitHub Pages on pushes to `main` once Pages is enabled.
 
 ## Placeholders to replace before launch
 
 - Brand name, logo and domain ("KarmicAstro")
 - Astrologer profiles, ratings, prices and order counts (`src/sections/astrologers.js`)
-- Headline stats (5,000+ astrologers, 2 Cr+ consultations, 4.8★)
-- Testimonials (`src/sections/vani.js`)
+- Headline stats (300+ online, 5,000+ astrologers, 4.8★)
+- Sample stories (`src/data/stories.js`)
 - App Store / Google Play links
 - The chat is a scripted demo; wire Chat/Call to the real consultation backend

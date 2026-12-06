@@ -2,7 +2,7 @@
 import { CITIES, RASHIS, GRAHA_BY_KEY } from '../astro/data.js';
 import { birthChart } from '../astro/panchang.js';
 import { C } from '../art/palette.js';
-import { starPath } from '../art/cosmos.js';
+import { starPath } from '../art/geometry.js';
 
 // House centroids and sign-number anchors for a 400×400 chart.
 const CENTRE = [
@@ -32,12 +32,6 @@ const LAGNA_TEXT = [
   'Aquarius rising: original and humane. You think a few years ahead of everyone.',
   'Pisces rising: dreamy and compassionate. Art and spirit guide your steps.',
 ];
-const MOON_TEXT = {
-  fire: 'Your Moon sits in a fire sign, so your emotions run bright, fast and brave.',
-  earth: 'Your Moon sits in an earth sign, so you feel safest with routine, food and real things.',
-  air: 'Your Moon sits in an air sign, so talking things through settles your heart.',
-  water: 'Your Moon sits in a water sign, so you feel deeply and remember everything.',
-};
 
 export function fillCities(select, selected = 'New Delhi') {
   select.innerHTML = CITIES.map((c) => `<option value="${c.name}" ${c.name === selected ? 'selected' : ''}>${c.name}</option>`).join('');
@@ -81,9 +75,6 @@ export function initKundli() {
   const form = document.querySelector('[data-kundli-form]');
   const chartBox = document.querySelector('[data-kundli-chart]');
   const facts = document.querySelector('[data-kundli-facts]');
-  const reading = document.createElement('div');
-  reading.className = 'reading';
-  facts.parentElement.appendChild(reading);
   fillCities(form.querySelector('[data-city-select]'));
 
   function show(chart, caption, name) {
@@ -93,19 +84,14 @@ export function initKundli() {
     requestAnimationFrame(() => chartBox.classList.add('drawn'));
     const L = RASHIS[chart.lagna.rashi];
     const M = RASHIS[chart.moon.rashi];
-    const S = RASHIS[chart.sun.rashi];
     const nak = chart.moon.nakshatra;
     facts.innerHTML = `
-      <div class="fact"><small>Lagna · Ascendant</small><strong>${L.sa}</strong><span class="deva">${L.hi}</span><span class="deg">${Math.floor(chart.lagna.degree)}°</span></div>
-      <div class="fact"><small>Rashi · Moon sign</small><strong>${M.sa}</strong><span class="deva">${M.hi}</span></div>
-      <div class="fact"><small>Nakshatra</small><strong>${nak.name}</strong><span class="deg">pada ${nak.pada}</span></div>
-      <div class="fact"><small>Surya · Sun sign</small><strong>${S.sa}</strong><span class="deva">${S.hi}</span></div>
-      <div class="fact"><small>Janma Tithi</small><strong>${chart.tithi.paksha} ${chart.tithi.name}</strong></div>`;
-    reading.innerHTML = `
-        <h3>${name ? `${name}, here's your first glimpse` : 'Reading the sky right now'}</h3>
-        <p>${LAGNA_TEXT[chart.lagna.rashi]} ${MOON_TEXT[M.element]}</p>
-        <p>Your full Kundli covers Vimshottari dasha, doshas, yogas and remedies. A Jyotishi can walk you through it.</p>
-        <a class="btn btn-primary" href="#jyotishi">Discuss my chart, free</a>`;
+      <div class="facts-row">
+        <div class="fact"><small>Lagna</small><strong>${L.sa}</strong></div>
+        <div class="fact"><small>Moon sign</small><strong>${M.sa}</strong></div>
+        <div class="fact"><small>Nakshatra</small><strong>${nak.name}</strong></div>
+      </div>
+      <p class="fact-note">${name ? `${name}: ` : ''}${LAGNA_TEXT[chart.lagna.rashi]}</p>`;
   }
 
   const now = new Date();
@@ -123,7 +109,6 @@ export function initKundli() {
     const place = CITIES.find((c) => c.name === fd.get('place')) || CITIES[0];
     const name = String(fd.get('name') || '').trim();
     const chart = birthChart({ date: fd.get('date'), time: fd.get('time'), place });
-    show(chart, `${name ? `Kundli of ${name}` : 'Your Kundli'} · ${place.name}`, name || 'Friend');
-    chartBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    show(chart, `${name ? `Kundli of ${name}` : 'Your Kundli'} · ${place.name}`, name);
   });
 }

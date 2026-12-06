@@ -4,360 +4,193 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>KarmicAstro — Talk to Astrologers, Free Kundli &amp; Daily Rashiphal</title>
-    <meta name="description" content="Chat or call verified Vedic astrologers, draw your free Janam Kundli, match kundlis and read today's Panchang, staged as a papercut puppet show among the stars." />
-    <meta name="theme-color" content="#0a0920" />
+    <meta name="description" content="Chat or call verified Vedic astrologers, draw your free Janam Kundli and read today's rashiphal, calculated from the real sky." />
+    <meta name="theme-color" content="#0b0a1f" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:title" content="KarmicAstro — Who pulls the strings of your destiny?" />
-    <meta property="og:description" content="Live astrology consultations, free Kundli, Kundli Milan and Panchang." />
+    <meta property="og:description" content="Live astrology consultations, free Kundli and daily rashiphal." />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header" data-header>
-      <a class="brand" href="#prastavana" aria-label="KarmicAstro home">
-        <span class="brand-mark" data-art="logo"></span>
+      <a class="brand" href="#top" aria-label="KarmicAstro home">
+        <span class="brand-mark" data-icon="logo"></span>
         <span class="brand-name">Karmic<em>Astro</em></span>
       </a>
       <nav class="site-nav" aria-label="Primary">
-        <a href="#rashi">Horoscope</a>
-        <a href="#kundli">Kundli</a>
-        <a href="#jyotishi">Astrologers</a>
-        <a href="#milan">Matching</a>
-        <a href="#panchang">Panchang</a>
+        <a href="#horoscope">Horoscope</a>
+        <a href="#astrologers">Astrologers</a>
+        <a href="#kundli">Free Kundli</a>
+        <a href="#tools">Panchang</a>
       </nav>
-      <div class="header-actions">
-        <a class="btn btn-ghost btn-sm hide-sm" href="#app">Get the app</a>
-        <a class="btn btn-primary btn-sm" href="#jyotishi">Talk to an astrologer</a>
-        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" data-menu-toggle><span></span><span></span></button>
-      </div>
+      <a class="btn btn-primary btn-sm" href="#astrologers">Talk to an astrologer</a>
     </header>
 
     <main id="main">
-      <!-- ═════════ Prologue ═════════ -->
-      <section id="prastavana" class="hero" data-chapter="Prologue" data-chapter-en="The stage">
+      <!-- Hero -->
+      <section class="hero" id="top">
         <div class="hero-sky" aria-hidden="true">
-          <div class="nebula"></div>
-          <div class="orbits-wrap" data-art="orbits"></div>
-          <div class="big-moon" data-art="moon"></div>
-          <div class="hanging" data-hanging></div>
+          <div class="stars stars-a"></div>
+          <div class="stars stars-b"></div>
+          <div class="glow"></div>
+          <div class="ring" data-ring></div>
         </div>
-        <div class="hills" data-hills aria-hidden="true"></div>
-
-        <svg class="puppet-stage" data-hero-stage role="img" aria-label="A papercut astrologer marionette. Move your pointer to work its strings; click it to make it dance."></svg>
-        <div class="speech" data-speech role="status" aria-live="polite"></div>
-
         <div class="hero-copy">
-          <p class="live-pill"><span class="live-dot"></span><span data-online>312</span> astrologers online now</p>
+          <p class="live"><span class="dot"></span> 300+ astrologers online now</p>
           <h1>Who pulls the strings of your <em>destiny?</em></h1>
-          <p class="lede">Talk to verified Vedic astrologers on chat, call or video, any hour of the night. Your first session is free.</p>
+          <p class="lede">Talk to verified Vedic astrologers on chat, call or video, at any hour. Your first session is free.</p>
           <div class="cta-row">
-            <a class="btn btn-primary btn-lg" href="#jyotishi">Start a free chat</a>
-            <a class="btn btn-ghost btn-lg" href="#kundli">Get my Kundli</a>
+            <a class="btn btn-primary btn-lg" href="#astrologers">Start a free chat</a>
+            <a class="btn btn-ghost btn-lg" href="#kundli">Get my free Kundli</a>
           </div>
-          <ul class="trust">
-            <li><strong>4.8★</strong><span>1.2 lakh reviews</span></li>
-            <li><strong>5,000+</strong><span>verified Jyotishis</span></li>
-            <li><strong>₹0</strong><span>first session</span></li>
-          </ul>
+          <p class="proof"><span>4.8★ rating</span><span>5,000+ verified Jyotishis</span><span>Private &amp; secure</span></p>
         </div>
-        <p class="puppet-hint" data-puppet-hint><span class="hint-dot"></span><span data-hint-text>Move your cursor. You're the puppeteer.</span></p>
-
-        <div class="intro" data-intro aria-hidden="true">
-          <div class="intro-layer" style="--top: 0%; --c: #3b2d85"></div>
-          <div class="intro-layer" style="--top: 22%; --c: #2a2068"></div>
-          <div class="intro-layer" style="--top: 44%; --c: #1e1850"></div>
-          <div class="intro-layer" style="--top: 66%; --c: #151239"></div>
-          <div class="intro-title">
-            <p>KarmicAstro presents</p>
-            <strong>The Theatre of <em>Your Stars</em></strong>
-          </div>
-        </div>
+        <figure class="film" data-film hidden>
+          <video data-film-video muted loop playsinline preload="metadata" aria-label="KarmicAstro in 30 seconds"></video>
+        </figure>
       </section>
 
-      <!-- ═════════ Promise ═════════ -->
-      <section class="promise" aria-labelledby="promise-title">
-        <h2 id="promise-title" class="promise-title">Astrology, minus the <em>guesswork</em></h2>
-        <ul class="promise-grid">
-          <li><span class="p-icon" data-art="icon-orbit"></span><h3>Real-sky calculations</h3><p>Every chart and forecast comes from live planetary positions, not copied templates.</p></li>
-          <li><span class="p-icon" data-art="icon-shield"></span><h3>Verified Jyotishis only</h3><p>Each astrologer passes a knowledge test, a mock reading and an ID check.</p></li>
-          <li><span class="p-icon" data-art="icon-wallet"></span><h3>Pay per minute, no surprises</h3><p>Prices up front, spending caps, and a refund if a session falls short.</p></li>
-          <li><span class="p-icon" data-art="icon-lock"></span><h3>Private by default</h3><p>Encrypted chats. Your birth details are never sold or shared.</p></li>
+      <!-- Sky ticker -->
+      <section class="sky" aria-label="The sky right now">
+        <p class="sky-label">The sky right now</p>
+        <div class="sky-track"><div class="sky-run" data-sky></div></div>
+      </section>
+
+      <!-- Why us -->
+      <section class="section why" aria-labelledby="why-title">
+        <h2 id="why-title" class="sr-only">Why KarmicAstro</h2>
+        <ul class="why-grid">
+          <li class="reveal"><span class="i" data-icon="sky"></span><h3>Real-sky charts</h3><p>Every chart and forecast comes from live planetary positions.</p></li>
+          <li class="reveal"><span class="i" data-icon="shield"></span><h3>Verified Jyotishis</h3><p>Each astrologer passes a knowledge test, a mock reading and an ID check.</p></li>
+          <li class="reveal"><span class="i" data-icon="price"></span><h3>Clear pricing</h3><p>Per-minute prices shown up front, with spending caps.</p></li>
+          <li class="reveal"><span class="i" data-icon="lock"></span><h3>Private by default</h3><p>Encrypted chats. Your birth details are never sold.</p></li>
         </ul>
       </section>
 
-      <!-- ═════════ Act I · Rashiphal ═════════ -->
-      <section id="rashi" class="act act-rashi" data-chapter="Rashiphal" data-chapter-en="Daily horoscope">
-        <div class="rashi-pin">
-          <header class="act-head">
-            <p class="eyebrow">Act I · Rashiphal</p>
-            <h2>Your sign, <em>today</em></h2>
-            <p class="act-sub">Scroll to turn the wheel or tap your sign. Each reading follows the Moon's real transit through the sidereal zodiac.</p>
-          </header>
-          <div class="rashi-layout">
-            <div class="wheel-wrap">
-              <svg class="rashi-wheel" viewBox="-330 -330 660 660" data-wheel role="group" aria-label="Zodiac wheel: choose your sign"></svg>
-            </div>
-            <article class="card reading-card" aria-live="polite">
-              <div class="seg" role="tablist" aria-label="Day">
-                <button role="tab" aria-selected="true" data-day="0">Today</button>
-                <button role="tab" aria-selected="false" data-day="1">Tomorrow</button>
-                <button role="tab" aria-selected="false" data-day="weekly">Weekly</button>
-              </div>
-              <div class="reading-body" data-horoscope-body></div>
-            </article>
-          </div>
-          <ol class="rashi-index" data-rashi-index aria-label="Jump to sign"></ol>
-        </div>
-      </section>
-
-      <!-- ═════════ Act II · Navagraha ═════════ -->
-      <section id="navagraha" class="act act-graha" data-chapter="Navagraha" data-chapter-en="The nine planets">
-        <div class="graha-pin">
-          <header class="act-head">
-            <p class="eyebrow">Act II · Navagraha</p>
-            <h2>The nine who <em>move your story</em></h2>
-            <p class="act-sub">Where each graha sits right now in the sidereal sky, calculated live in your browser.</p>
-          </header>
-          <div class="graha-rail" aria-hidden="true"></div>
-          <div class="graha-track" data-graha-track></div>
-        </div>
-      </section>
-
-      <!-- ═════════ Act III · Kundli ═════════ -->
-      <section id="kundli" class="act act-kundli" data-chapter="Kundli" data-chapter-en="Free birth chart">
-        <header class="act-head">
-          <p class="eyebrow">Act III · Janam Kundli</p>
-          <h2>Your birth chart, <em>drawn free</em></h2>
-          <p class="act-sub">North Indian chart with all nine grahas, Lagna, Rashi and Nakshatra, using the Lahiri ayanamsa.</p>
+      <!-- Horoscope -->
+      <section class="section" id="horoscope">
+        <header class="section-head reveal">
+          <p class="eyebrow">Daily rashiphal</p>
+          <h2>Your sign, <em>today</em></h2>
+          <p class="sub">Based on the Moon's real transit through the sidereal zodiac.</p>
         </header>
-        <div class="kundli-layout">
+        <div class="horo reveal">
+          <div class="signs" role="tablist" aria-label="Choose your sign" data-signs></div>
+          <article class="card reading" data-reading aria-live="polite"></article>
+        </div>
+      </section>
+
+      <!-- Astrologers -->
+      <section class="section" id="astrologers">
+        <header class="section-head reveal">
+          <p class="eyebrow">Online now</p>
+          <h2>Talk to a <em>Jyotishi</em></h2>
+          <p class="sub">Sample profiles. Thousands more in the app.</p>
+        </header>
+        <div class="astro-grid" data-astro-grid></div>
+      </section>
+
+      <!-- Kundli -->
+      <section class="section" id="kundli">
+        <header class="section-head reveal">
+          <p class="eyebrow">Free tool</p>
+          <h2>Your birth chart, <em>in seconds</em></h2>
+          <p class="sub">North Indian Kundli with all nine grahas. Calculated on your device.</p>
+        </header>
+        <div class="kundli reveal">
           <form class="card kundli-form" data-kundli-form>
-            <h3>Birth details</h3>
             <label for="k-name">Name<input id="k-name" name="name" type="text" placeholder="e.g. Aarav Sharma" autocomplete="name" /></label>
             <div class="row-2">
-              <label for="k-date">Date<input id="k-date" name="date" type="date" required value="1996-03-14" /></label>
+              <label for="k-date">Date of birth<input id="k-date" name="date" type="date" required value="1996-03-14" /></label>
               <label for="k-time">Time (IST)<input id="k-time" name="time" type="time" required value="07:45" /></label>
             </div>
             <label for="k-place">Place of birth<select id="k-place" name="place" data-city-select required></select></label>
             <button class="btn btn-primary btn-block" type="submit">Draw my Kundli</button>
-            <p class="fineprint">Calculated on your device. Nothing is uploaded.</p>
           </form>
-          <div class="kundli-result">
-            <div class="card kundli-chart" data-kundli-chart></div>
-            <div class="kundli-facts" data-kundli-facts></div>
+          <div class="card kundli-out">
+            <div class="chart" data-kundli-chart></div>
+            <div class="facts" data-kundli-facts></div>
           </div>
         </div>
       </section>
 
-      <!-- ═════════ Act IV · Jyotishi ═════════ -->
-      <section id="jyotishi" class="act act-jyotishi" data-chapter="Jyotishi" data-chapter-en="Astrologers">
-        <header class="act-head">
-          <p class="eyebrow">Act IV · Jyotishis</p>
-          <h2>Verified, online, <em>ready when you are</em></h2>
-          <p class="act-sub">Filter by expertise, language and price. Profiles below are samples.</p>
+      <!-- Tools -->
+      <section class="section" id="tools">
+        <header class="section-head reveal">
+          <p class="eyebrow">Also free</p>
+          <h2>Everything else <em>your stars</em> need</h2>
         </header>
-        <div class="chips" role="toolbar" aria-label="Filter astrologers" data-filters>
-          <button class="chip active" data-filter="all">All</button>
-          <button class="chip" data-filter="love">Love</button>
-          <button class="chip" data-filter="career">Career</button>
-          <button class="chip" data-filter="marriage">Marriage</button>
-          <button class="chip" data-filter="vedic">Vedic</button>
-          <button class="chip" data-filter="tarot">Tarot</button>
-          <button class="chip" data-filter="numerology">Numerology</button>
-          <button class="chip" data-filter="vastu">Vastu</button>
-        </div>
-        <div class="astro-grid" data-astro-grid></div>
-      </section>
-
-      <!-- ═════════ Act V · Milan ═════════ -->
-      <section id="milan" class="act act-milan" data-chapter="Milan" data-chapter-en="Matchmaking">
-        <header class="act-head">
-          <p class="eyebrow">Act V · Kundli Milan</p>
-          <h2>Will your stars <em>hold hands?</em></h2>
-          <p class="act-sub">Ashtakoota Guna Milan from both Moon nakshatras: eight kootas, 36 gunas.</p>
-        </header>
-        <div class="milan-layout">
-          <div class="card milan-stage">
-            <svg class="milan-svg" viewBox="0 0 800 520" data-milan-stage role="img" aria-label="Bride and groom marionettes. They move closer as the guna score rises."></svg>
-            <div class="milan-score" data-milan-score>
-              <span class="score-num" data-score-num>–</span><span class="score-den">of 36 gunas</span>
-            </div>
-          </div>
-          <form class="milan-form" data-milan-form>
-            <fieldset class="card">
-              <legend><span class="dot boy"></span> Groom</legend>
-              <label for="m-bname">Name<input id="m-bname" name="bname" type="text" value="Rohan" /></label>
-              <div class="row-2">
-                <label for="m-bdate">Date of birth<input id="m-bdate" name="bdate" type="date" required value="1994-07-09" /></label>
-                <label for="m-btime">Time (IST)<input id="m-btime" name="btime" type="time" required value="10:20" /></label>
-              </div>
-            </fieldset>
-            <fieldset class="card">
-              <legend><span class="dot girl"></span> Bride</legend>
-              <label for="m-gname">Name<input id="m-gname" name="gname" type="text" value="Ananya" /></label>
-              <div class="row-2">
-                <label for="m-gdate">Date of birth<input id="m-gdate" name="gdate" type="date" required value="1996-11-02" /></label>
-                <label for="m-gtime">Time (IST)<input id="m-gtime" name="gtime" type="time" required value="18:40" /></label>
-              </div>
-            </fieldset>
-            <button class="btn btn-primary btn-block" type="submit">Match Kundlis</button>
-          </form>
-        </div>
-        <div class="koota-grid" data-koota-grid aria-live="polite"></div>
-      </section>
-
-      <!-- ═════════ Act VI · Panchang ═════════ -->
-      <section id="panchang" class="act act-panchang" data-chapter="Panchang" data-chapter-en="Today's almanac">
-        <header class="act-head">
-          <p class="eyebrow">Act VI · Aaj ka Panchang</p>
-          <h2>Today, in <em>five limbs</em></h2>
-          <p class="act-sub">Tithi, Vaar, Nakshatra, Yoga and Karana for your city, plus the days worth marking.</p>
-        </header>
-        <div class="panchang-layout">
-          <div class="moon-phase" data-moon-phase></div>
-          <div class="card panchang-card" data-panchang>
-            <div class="panchang-top">
-              <div>
-                <p class="p-date" data-p-date></p>
-                <p class="p-vaar" data-p-vaar></p>
-              </div>
-              <label class="p-city" for="p-city">City<select id="p-city" data-panchang-city></select></label>
-            </div>
-            <dl class="panchang-limbs" data-p-limbs></dl>
-            <div class="p-sun" data-p-sun></div>
-            <div class="p-upcoming" data-p-upcoming></div>
-          </div>
+        <div class="tools">
+          <article class="card tool reveal" data-panchang>
+            <span class="i" data-icon="moon"></span>
+            <h3>Aaj ka Panchang</h3>
+            <dl class="mini" data-panchang-list></dl>
+          </article>
+          <article class="card tool reveal">
+            <span class="i" data-icon="match"></span>
+            <h3>Kundli Milan</h3>
+            <p>All eight kootas and 36 gunas, with a Manglik check, from both birth charts.</p>
+            <a class="link" href="#app">Match in the app →</a>
+          </article>
+          <article class="card tool reveal">
+            <span class="i" data-icon="diya"></span>
+            <h3>Remedies &amp; puja</h3>
+            <p>Simple remedies, live pujas and certified gemstones, chosen for your chart.</p>
+            <a class="link" href="#app">Explore in the app →</a>
+          </article>
         </div>
       </section>
 
-      <!-- ═════════ Act VII · Seva ═════════ -->
-      <section id="seva" class="act act-seva" data-chapter="Seva" data-chapter-en="Services">
-        <header class="act-head">
-          <p class="eyebrow">Act VII · Seva</p>
-          <h2>Everything your stars need, <em>in one app</em></h2>
+      <!-- Stories -->
+      <section class="section" id="stories">
+        <header class="section-head reveal">
+          <p class="eyebrow">Stories</p>
+          <h2>What people <em>tell us</em></h2>
+          <p class="sub">Sample stories.</p>
         </header>
-        <div class="seva-grid" data-seva-grid></div>
-        <ol class="steps">
-          <li><span class="step-no">1</span><div><h3>Pick your Jyotishi</h3><p>Filter by language, expertise, rating and price per minute.</p></div></li>
-          <li><span class="step-no">2</span><div><h3>Ask anything</h3><p>Chat, call or video. The first session is free.</p></div></li>
-          <li><span class="step-no">3</span><div><h3>Walk your path</h3><p>Clear guidance, simple remedies and a follow-up reminder.</p></div></li>
-        </ol>
+        <div class="quotes" data-quotes></div>
       </section>
 
-      <!-- ═════════ Act VIII · Vani ═════════ -->
-      <section id="vani" class="act act-vani" data-chapter="Vani" data-chapter-en="Stories">
-        <header class="act-head">
-          <p class="eyebrow">Act VIII · Vani</p>
-          <h2>Stories from <em>our audience</em></h2>
-          <p class="act-sub">Told by papercut shadow puppets, after the Tholu Bommalata of Andhra Pradesh. Stories shown are samples.</p>
-        </header>
-        <div class="shadow-theatre">
-          <div class="shadow-screen" data-shadow-screen>
-            <svg class="shadow-svg" viewBox="0 0 900 460" data-shadow-svg aria-hidden="true"></svg>
-          </div>
-          <figure class="card quote" data-quote aria-live="polite">
-            <blockquote data-quote-text></blockquote>
-            <figcaption><strong data-quote-name></strong><span data-quote-meta></span></figcaption>
-            <div class="quote-nav">
-              <button class="round-btn" data-quote-prev aria-label="Previous story">‹</button>
-              <div class="quote-dots" data-quote-dots></div>
-              <button class="round-btn" data-quote-next aria-label="Next story">›</button>
-            </div>
-          </figure>
-        </div>
-      </section>
-
-      <!-- ═════════ Finale · App ═════════ -->
-      <section id="app" class="act act-app" data-chapter="Finale" data-chapter-en="Get the app">
-        <div class="app-layout">
+      <!-- App -->
+      <section class="section app" id="app">
+        <div class="app-inner card reveal">
           <div class="app-copy">
-            <p class="eyebrow">Finale</p>
+            <p class="eyebrow">The app</p>
             <h2>The whole sky, <em>in your pocket</em></h2>
-            <p class="lede">Daily rashiphal alerts, live astrologers in 12 Indian languages, Kundli PDFs and remedies.</p>
-            <ul class="stats">
-              <li><strong data-count="5000" data-suffix="+">0</strong><span>verified astrologers</span></li>
-              <li><strong data-count="12" data-suffix="">0</strong><span>languages</span></li>
-              <li><strong data-count="4.8" data-suffix="★" data-decimals="1">0</strong><span>average rating</span></li>
-            </ul>
+            <p class="sub">Daily rashiphal alerts, astrologers in 12 Indian languages, Kundli PDFs and remedies.</p>
             <div class="store-row">
-              <a class="store-btn" href="#app" aria-label="Download on the App Store (coming soon)"><span class="store-icon" aria-hidden="true"></span><span><small>Download on the</small>App Store</span></a>
-              <a class="store-btn" href="#app" aria-label="Get it on Google Play (coming soon)"><span class="store-icon play" aria-hidden="true"></span><span><small>Get it on</small>Google Play</span></a>
+              <a class="store" href="#app" aria-label="Download on the App Store (coming soon)"><small>Download on the</small>App Store</a>
+              <a class="store" href="#app" aria-label="Get it on Google Play (coming soon)"><small>Get it on</small>Google Play</a>
             </div>
           </div>
-          <div class="phone-wrap">
-            <div class="phone-planet p1" data-art="planet-saturn"></div>
-            <div class="phone-planet p2" data-art="planet-mars"></div>
-            <div class="phone" role="img" aria-label="Preview of the KarmicAstro app">
-              <div class="phone-notch"></div>
-              <div class="phone-screen" data-phone-screen></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="finale" aria-label="The end">
-        <div class="finale-clouds" data-finale-clouds aria-hidden="true"></div>
-        <div class="finale-copy">
-          <p class="deva">॥ शुभमस्तु ॥</p>
-          <h2>May all be <em>auspicious</em></h2>
-          <p>The stars have spoken. Now it's your turn.</p>
-          <a class="btn btn-primary btn-lg" href="#jyotishi">Start your free consultation</a>
+          <div class="phone" role="img" aria-label="Preview of the KarmicAstro app"><div class="phone-screen" data-phone></div></div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="footer-grid">
-        <div>
-          <a class="brand" href="#prastavana"><span class="brand-mark" data-art="logo"></span><span class="brand-name">Karmic<em>Astro</em></span></a>
-          <p>Live Jyotish, real-sky calculations and a little papercut theatre.</p>
-        </div>
-        <div>
-          <h4>Services</h4>
-          <a href="#jyotishi">Chat with an astrologer</a><a href="#jyotishi">Talk to an astrologer</a><a href="#kundli">Free Kundli</a><a href="#milan">Kundli Milan</a><a href="#rashi">Daily horoscope</a>
-        </div>
-        <div>
-          <h4>Company</h4>
-          <a href="#app">About us</a><a href="#app">Join as an astrologer</a><a href="#app">Careers</a><a href="#app">Contact</a>
-        </div>
-        <div>
-          <h4>Legal</h4>
-          <a href="#app">Terms of use</a><a href="#app">Privacy policy</a><a href="#app">Refund policy</a><a href="#app">Disclaimer</a>
-        </div>
+      <div class="footer-row">
+        <a class="brand" href="#top"><span class="brand-mark" data-icon="logo"></span><span class="brand-name">Karmic<em>Astro</em></span></a>
+        <nav aria-label="Footer">
+          <a href="#horoscope">Horoscope</a><a href="#astrologers">Astrologers</a><a href="#kundli">Kundli</a><a href="#app">App</a><a href="#app">Privacy</a><a href="#app">Terms</a>
+        </nav>
       </div>
-      <p class="disclaimer">Astrology offers guidance, not guarantees. Readings on this page are generated for demonstration, and consultations are not a substitute for medical, legal or financial advice. KarmicAstro is a placeholder brand; astrologer profiles, testimonials, ratings and figures shown are illustrative samples.</p>
-      <p class="copyright">© 2026 KarmicAstro</p>
+      <p class="disclaimer">Astrology offers guidance, not guarantees, and is not a substitute for medical, legal or financial advice. KarmicAstro is a placeholder brand; astrologer profiles, stories, ratings and figures shown are illustrative samples. © 2026 KarmicAstro</p>
     </footer>
-
-    <div class="filmbar" data-filmbar role="region" aria-label="Story player">
-      <button class="fb-play" data-fb-play aria-label="Play the story" aria-pressed="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
-      </button>
-      <div class="fb-meta">
-        <span class="fb-chapter" data-fb-chapter>Prologue</span>
-        <span class="fb-time" data-fb-time>00:00 / 00:00</span>
-      </div>
-      <div class="fb-track" data-fb-track role="slider" aria-label="Story progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
-        <div class="fb-fill" data-fb-fill></div>
-        <div class="fb-ticks" data-fb-ticks></div>
-      </div>
-      <button class="fb-sound" data-fb-sound aria-label="Turn on tanpura music" aria-pressed="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="i-wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="i-mute" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </button>
-    </div>
 
     <dialog class="chat" data-chat aria-label="Chat with astrologer">
       <header class="chat-head">
         <div class="chat-avatar" data-chat-avatar></div>
-        <div><strong data-chat-name></strong><span class="online"><span class="live-dot"></span> Online · <span data-chat-price></span></span></div>
-        <button class="round-btn" data-chat-close aria-label="Close chat">✕</button>
+        <div><strong data-chat-name></strong><span class="online"><span class="dot"></span> Online · <span data-chat-price></span></span></div>
+        <button class="close" data-chat-close aria-label="Close chat">✕</button>
       </header>
       <div class="chat-log" data-chat-log aria-live="polite"></div>
       <form class="chat-input" data-chat-form>
         <input id="chat-msg" name="msg" type="text" placeholder="Ask about career, love, marriage…" autocomplete="off" aria-label="Your message" />
         <button class="btn btn-primary btn-sm" type="submit">Send</button>
       </form>
-      <p class="chat-note">Demo conversation. Real consultations happen in the KarmicAstro app.</p>
+      <p class="chat-note">Demo conversation. Real consultations happen in the app.</p>
     </dialog>
 
     <script type="module" src="/src/main.js"></script>

@@ -1,0 +1,39 @@
+{
+ "title": "KarmicAstro",
+ "takes": [
+  {"take": "T01_problem", "lines": [
+   {"id": 1, "text": "Two in the morning. One big question, and nobody to ask.",
+    "spoken": "Two in the morning. One big question, and nobody to ask.",
+    "hero": "the time, set big, over a single glowing phone", "typed": "2:00 AM", "gap_after": 0.6},
+   {"id": 2, "text": "Generic horoscopes don't know your birth chart.",
+    "spoken": "Generic horoscopes don't know your birth chart.",
+    "hero": "three identical horoscope cards; a pen strikes them out", "typed": "SAME FOR EVERYONE"}
+  ]},
+  {"take": "T02_reveal", "lines": [
+   {"id": 3, "text": "So we built something better.",
+    "spoken": "So we built something better.",
+    "hero": "the name, set big, beside the puppet astrologer", "typed": "KARMICASTRO · WHO PULLS THE STRINGS OF YOUR DESTINY?", "gap_after": 0.9}
+  ]},
+  {"take": "T03_proofs", "lines": [
+   {"id": 4, "text": "Talk to verified Vedic astrologers on chat, call or video, at any hour.",
+    "spoken": "Talk to verified Vedic astrologers on chat, call or video, at any hour.",
+    "hero": "four astrologer cards; the counter rolls up", "typed": "5,000+ JYOTISHIS"},
+   {"id": 5, "text": "Every chart is drawn from the real sky, at the minute you were born.",
+    "spoken": "Every chart is drawn from the real sky, at the minute you were born.",
+    "hero": "the Kundli chart", "typed": "LIVE SKY"},
+   {"id": 6, "text": "Your first session is free, and every price is shown up front.",
+    "spoken": "Your first session is free, and every price is shown up front.",
+    "hero": "the counter rolls to zero rupees", "typed": "₹0 FIRST SESSION"}
+  ]},
+  {"take": "T04_close", "lines": [
+   {"id": 7, "text": "Your stars are talking. Start listening tonight.",
+    "spoken": "Your stars are talking. Start listening tonight.",
+    "hero": "pull back: the whole board, the app and the button", "typed": "START A FREE CHAT"}
+  ]}
+ ],
+ "fact_notes": [
+  "5,000+ astrologers, chat/call/video at any hour and a free first session are placeholder brand claims taken from the KarmicAstro site copy. Replace them with real figures before launch.",
+  "Charts drawn from the real sky: true of the site's Kundli tool, which computes planetary positions in the browser (src/astro/ephemeris.js, Lahiri ayanamsa).",
+  "Astrologer cards and the puppet are illustrations from the site, not real people."
+ ]
+}

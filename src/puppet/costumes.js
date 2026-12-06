@@ -10,13 +10,12 @@
 //   forearm   origin at the elbow, wrist at (0,46), hand below
 //   skirt     origin at the pelvis, hem near y=124
 import { C } from '../art/palette.js';
-import { polar, starPath } from '../art/cosmos.js';
+import { polar, starPath } from '../art/geometry.js';
 
-const E = 2.4; // paper edge thickness
-const P = (d, fill, extra = '') =>
-  `<path d="${d}" fill="${C.edge}" transform="translate(0 ${E})" ${extra}/><path d="${d}" fill="${fill}" ${extra}/>`;
+// Flat shapes (the earlier papercut edge shadow is switched off).
+const P = (d, fill, extra = '') => `<path d="${d}" fill="${fill}" ${extra}/>`;
 const dot = (x, y, r, fill) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
-const brad = (x = 0, y = 0) => `${dot(x, y + 1, 4.4, C.edge)}${dot(x, y, 4.2, C.gold)}${dot(x - 1.2, y - 1.2, 1.4, '#fff3c4')}`;
+const brad = (x = 0, y = 0) => `${dot(x, y, 4.2, C.gold)}${dot(x - 1.2, y - 1.2, 1.4, '#fff3c4')}`;
 const tinyStar = (x, y, r, fill = C.gold) => `<path d="${starPath(x, y, r, 4, 0.34)}" fill="${fill}"/>`;
 
 const HAIR = '#2a1f3d';
@@ -34,7 +33,7 @@ function halo() {
     rays += `<path d="M${x1},${y1} L${x2},${y2} L${x3},${y3} Z" fill="${i % 2 ? C.gold : C.saffron}"/>`;
   }
   return `<g transform="translate(0 -60)"><circle r="92" fill="url(#g-halo)"/>${rays}
-    <circle r="50" cy="3" fill="${C.edge}"/><circle r="50" fill="${C.gold}"/><circle r="42" fill="${C.n4}"/></g>`;
+    <circle r="50" fill="${C.gold}"/><circle r="42" fill="${C.n4}"/></g>`;
 }
 
 function eye(side, lashes) {
@@ -56,7 +55,7 @@ function face(v) {
   s += P('M-8,-24 L-8,2 L8,2 L8,-24 Z', skin);
   s += P('M-25,-60 C-33,-60 -33,-44 -24,-44 Z', skin) + P('M25,-60 C33,-60 33,-44 24,-44 Z', skin);
   s += dot(-27, -38, 4.2, C.gold) + tinyStar(-27, -30, 4.2) + dot(27, -38, 4.2, C.gold) + tinyStar(27, -30, 4.2);
-  s += `<ellipse cx="0" cy="-49.6" rx="25" ry="31" fill="${C.edge}"/><ellipse cx="0" cy="-52" rx="25" ry="31" fill="${skin}"/>`;
+  s += `<ellipse cx="0" cy="-52" rx="25" ry="31" fill="${skin}"/>`;
   s += `<path d="M10,-80 C26,-72 28,-40 14,-24 C22,-40 22,-66 10,-80 Z" fill="${v.shade || C.skinShade}" opacity=".45"/>`;
   s += dot(-14, -41, 5, C.rose).replace('/>', ' opacity=".35"/>') + dot(14, -41, 5, C.rose).replace('/>', ' opacity=".35"/>');
   if (v.chutti) s += P('M-26,-46 C-24,-18 -12,-12 0,-11 C12,-12 24,-18 26,-46 C20,-30 12,-24 0,-23 C-12,-24 -20,-30 -26,-46 Z', WHITE);

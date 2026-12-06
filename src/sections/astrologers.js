@@ -1,5 +1,5 @@
-// Act IV — astrologer cards hang on strings like puppets; Chat opens a demo
-// consultation. All names and numbers are illustrative placeholders.
+// Featured astrologers; Chat or Call opens a demo consultation.
+// All names and numbers are illustrative placeholders.
 import { bust } from '../puppet/costumes.js';
 import { C } from '../art/palette.js';
 
@@ -29,42 +29,25 @@ const REPLIES = [
   [/health|sleep|stress|anxi/i, 'For health, please consult a doctor first. Astrologically, a strong Moon brings calm. Try pranayama at sunrise and keep Mondays light.'],
 ];
 
-export function initAstrologers(ctx) {
-  const { sound } = ctx;
+export function initAstrologers() {
   const grid = document.querySelector('[data-astro-grid]');
-  const filters = [...document.querySelectorAll('[data-filter]')];
-
-  grid.innerHTML = ASTROLOGERS.map((a, i) => `
-    <article class="card astro-card" style="--hue:${a.hue}" data-tags="${a.tags.join(' ')}">
+  grid.innerHTML = ASTROLOGERS.slice(0, 4).map((a, i) => `
+    <article class="card astro reveal" style="--hue:${a.hue}">
       <div class="astro-top">
         <div class="avatar">${bust(a.look)}</div>
-        <div>
-          <h3>${a.name}</h3>
-          <span class="status ${a.status === 'busy' ? 'busy' : ''}">${a.status === 'busy' ? 'In a session · ~4 min' : 'Online now'}</span>
-        </div>
-        ${a.badge ? `<span class="badge">${a.badge}</span>` : ''}
+        <div><h3>${a.name}</h3><p class="status ${a.status === 'busy' ? 'busy' : ''}">${a.status === 'busy' ? 'In a session · ~4 min' : 'Online now'}</p></div>
       </div>
-      <p class="astro-skills">${a.skills}</p>
-      <p class="astro-meta">${a.langs} · ${a.exp} yrs experience</p>
-      <div class="astro-rate">
-        <span class="rating" aria-label="Rated ${a.rating} out of 5"><i>★</i> ${a.rating} <small>(${a.orders})</small></span>
-        <span class="price"><s>₹${a.was}</s>₹${a.price}/min</span>
+      <p class="skills">${a.skills}</p>
+      <p class="meta">${a.langs} · ${a.exp} yrs</p>
+      <div class="astro-foot">
+        <span class="rating"><b>★ ${a.rating}</b> (${a.orders})</span>
+        <span class="price">₹${a.price}/min</span>
       </div>
       <div class="astro-actions">
-        <button class="btn btn-primary" data-chat-open="${i}">Chat</button>
-        <button class="btn btn-ghost" data-call-open="${i}">Call</button>
+        <button class="btn btn-primary btn-sm" data-chat-open="${i}">Chat</button>
+        <button class="btn btn-ghost btn-sm" data-call-open="${i}">Call</button>
       </div>
     </article>`).join('');
-
-  const cards = [...grid.querySelectorAll('.astro-card')];
-  filters.forEach((f) =>
-    f.addEventListener('click', () => {
-      filters.forEach((x) => x.classList.toggle('active', x === f));
-      const tag = f.dataset.filter;
-      cards.forEach((c) => c.classList.toggle('hide', tag !== 'all' && !c.dataset.tags.includes(tag)));
-      ctx.ScrollTrigger.refresh();
-    }),
-  );
 
   // ── Chat demo ──
   const dlg = document.querySelector('[data-chat]');
@@ -105,12 +88,10 @@ export function initAstrologers(ctx) {
     dlg.querySelector('[data-chat-price]').textContent = `₹${current.price}/min · first 5 min free`;
     log.innerHTML = '';
     dlg.showModal();
-    ctx.lenis?.stop();
     if (mode === 'call') {
       add('them', '📞 Voice and video calls connect inside the KarmicAstro app. Until then, let’s chat here!');
     }
     typing(() => add('them', `Namaste 🙏 I’m ${current.name.split(' ').slice(-2).join(' ')}. Please share your date, time and place of birth, and tell me what’s on your mind.`), 1100);
-    sound.bells(0.4);
     form.querySelector('input').focus();
   }
 
@@ -141,7 +122,6 @@ export function initAstrologers(ctx) {
     dlg.close();
   };
   dlg.querySelector('[data-chat-close]').addEventListener('click', close);
-  dlg.addEventListener('close', () => ctx.lenis?.start());
   dlg.addEventListener('click', (e) => {
     if (e.target === dlg) close();
   });
